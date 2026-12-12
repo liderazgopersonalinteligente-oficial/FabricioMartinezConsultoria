@@ -1697,3 +1697,22 @@ h2 em {
  .hero {padding-top: 42px;} .hero-grid {grid-template-columns: 1fr; gap: 25px;} .hero h1 {font-size: clamp(2.65rem, 7vw, 4.2rem);} .hero-aside {max-width: 540px;} .strategy-art {height: 100px;} .strategy-art svg {height: 90px;} .hero .proof-row {margin-top: 30px;}
 }
 @media (max-width: 580px) { .hero h1 {font-size: clamp(2.35rem, 9vw, 3.3rem);} .hero .kicker {font-size: .6rem;} .hero-actions {gap: 15px;} .hero .proof-row > div {padding-inline: 12px;} }
+
+/* Encabezado integrado — ajuste visual */
+.site-header, .site-header.is-scrolled {background: #071a33; border-bottom: 1px solid rgba(32,208,237,.18);}
+.site-header .brand {color:#fff;}
+.site-header .brand-words small {color:#a9c2d4;}
+.site-header .nav-shell {min-height:64px; gap:18px;}
+.site-header .nav-menu a {color:#e5eef6;}
+.site-header .nav-menu .nav-cta {background:#20d0ed; color:#041226 !important; border-color:#20d0ed; min-height:38px; padding:8px 12px;}
+.site-header .nav-menu .nav-cta:hover {background:#a1edf7; border-color:#a1edf7;}
+.site-header .nav-toggle > span:not(.sr-only) {background:#e5eef6;}
+.hero {padding-top:38px;}
+@media (min-width: 1101px) {
+ .site-header .nav-menu {gap:clamp(10px,1.2vw,20px);}
+ .site-header .nav-menu a {white-space:nowrap; font-size:.65rem;}
+}
+@media (max-width:860px) {
+ .site-header .nav-menu {min-height:calc(100dvh - 64px); max-height:calc(100dvh - 64px);}
+ .hero {padding-top:32px;}
+}
