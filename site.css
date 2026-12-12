@@ -1716,3 +1716,22 @@ h2 em {
  .site-header .nav-menu {min-height:calc(100dvh - 64px); max-height:calc(100dvh - 64px);}
  .hero {padding-top:32px;}
 }
+/* Ajuste del isotipo FM */
+.site-header .brand-symbol {
+  width: 100px;
+  height: 60px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.site-header .brand {
+  gap: 8px;
+}
+
+/* Ajuste para celulares */
+@media (max-width: 768px) {
+  .site-header .brand-symbol {
+    width: 75px;
+    height: 45px;
+  }
+}
