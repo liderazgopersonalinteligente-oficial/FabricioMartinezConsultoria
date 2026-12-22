@@ -1793,3 +1793,42 @@ h2 em {
 .business-problem-grid span{color:#53677b;font-size:.8rem;line-height:1.5}
 @media(max-width:860px){.hero-commercial{padding:45px 0 35px}.commercial-intro{grid-template-columns:1fr;gap:6px}.commercial-graphic{min-height:190px}.commercial-graphic svg{max-height:185px}.commercial-service-grid{margin-top:20px}.business-problem-grid{grid-template-columns:1fr}}
 @media(max-width:580px){.hero-commercial h1{font-size:clamp(2rem,9vw,3.1rem)}.commercial-service-grid{grid-template-columns:1fr}.commercial-service{padding:22px;gap:13px;min-height:unset}.commercial-service-icon{flex-basis:45px;width:45px;height:45px;font-size:2rem}.commercial-actions{align-items:stretch;gap:17px;flex-direction:column}.commercial-secondary{align-self:flex-start}.commercial-graphic{min-height:140px}.commercial-graphic svg{max-height:142px}.commercial-graphic p{font-size:.65rem}}
+
+
+/* RESTO DE LA WEB: RECORRIDO COMERCIAL 2027 */
+.solutions{background:#fff;padding:78px 0}
+.solutions .section-heading{max-width:790px}
+.solutions .section-heading h2,.leadership-focus h2,.working-method h2,.faq-commercial h2{font-family:var(--sans);font-size:clamp(1.9rem,3.4vw,3rem);letter-spacing:-.035em;line-height:1.16}
+.solutions .section-heading>p:not(.kicker),.working-method .section-heading>p:not(.kicker){color:#52687a;max-width:780px}
+.solutions-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.solution-card{background:#f5f9fb;border:1px solid #dce8ef;border-radius:12px;padding:28px;display:flex;flex-direction:column}
+.solution-number{color:#007e9f;font-size:.65rem;letter-spacing:.1em;font-weight:850}
+.solution-card h3{font-family:var(--sans);font-size:clamp(1.25rem,1.7vw,1.6rem);line-height:1.2;margin:16px 0 14px;letter-spacing:-.02em}
+.solution-card p{color:#445e71;font-size:.88rem;line-height:1.58}
+.solution-card ul{padding-left:20px;margin:12px 0 24px;font-size:.82rem;line-height:1.8}
+.solution-card li::marker{color:#0ab9d9}
+.solution-card a{margin-top:auto;font-weight:800;font-size:.83rem;color:#005a7d;text-underline-offset:4px}
+.leadership-focus{background:#062241;color:#fff;padding:85px 0}
+.leadership-focus-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:center}
+.leadership-focus p:not(.kicker){color:#d3e5ef;max-width:650px;font-size:.94rem;line-height:1.7}
+.leadership-focus .button{margin-top:16px;border-radius:8px}
+.leadership-points{display:grid;gap:13px}
+.leadership-points>div{display:flex;gap:18px;align-items:center;background:rgba(255,255,255,.065);border:1px solid rgba(99,208,232,.19);padding:19px;border-radius:10px;font-weight:700;font-size:.88rem}
+.leadership-points strong{color:#3dd6eb;font-size:1.25rem}
+.working-method{background:#f5f8fa;padding:78px 0}
+.method-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:33px}
+.method-steps article{background:#fff;border-radius:10px;padding:24px;border:1px solid #dce6ef}
+.method-steps span{font-size:.7rem;font-weight:850;color:#0797b6}
+.method-steps h3{font-family:var(--sans);font-size:1.25rem;margin:12px 0}
+.method-steps p{font-size:.82rem;line-height:1.6;color:#53677a}
+.method-action{margin-top:27px}
+.experience-disclaimer{font-size:.76rem;color:#bdcad5;margin-top:25px}
+.faq-commercial{padding:70px 0}
+.faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:26px}
+.faq-grid details{background:#fff;border:1px solid #dce6ed;border-radius:9px;padding:21px}
+.faq-grid summary{font-size:.94rem;font-weight:800;cursor:pointer}
+.faq-grid details p{font-size:.84rem;color:#52697b;margin-bottom:0}
+.contact-form select{font-family:var(--sans)}
+@media(max-width:950px){.solutions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.leadership-focus-grid{gap:30px}.method-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.solutions,.leadership-focus,.working-method,.faq-commercial{padding:57px 0}.solutions-grid,.leadership-focus-grid,.faq-grid{grid-template-columns:1fr}.solution-card{padding:23px}.method-steps{grid-template-columns:1fr 1fr}.leadership-points{margin-top:18px}}
+@media(max-width:430px){.method-steps{grid-template-columns:1fr}}
