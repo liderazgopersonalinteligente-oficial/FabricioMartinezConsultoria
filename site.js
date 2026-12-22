@@ -51,6 +51,14 @@
     revealItems.forEach(function (item) { item.classList.add("is-visible"); });
   }
 
+  /* Mantener la necesidad seleccionada cuando alguien consulta desde un servicio */
+  document.querySelectorAll("[data-service]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var selector = document.querySelector('[name="servicio"]');
+      if (selector) selector.value = link.getAttribute("data-service") || "";
+    });
+  });
+
   var form = document.querySelector("[data-contact-form]");
   var formStatus = document.querySelector("[data-form-status]");
 
