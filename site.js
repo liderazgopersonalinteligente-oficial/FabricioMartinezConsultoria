@@ -51,6 +51,14 @@
     revealItems.forEach(function (item) { item.classList.add("is-visible"); });
   }
 
+  /* Mantener la necesidad seleccionada cuando alguien consulta desde un servicio */
+  document.querySelectorAll("[data-service]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var selector = document.querySelector('[name="servicio"]');
+      if (selector) selector.value = link.getAttribute("data-service") || "";
+    });
+  });
+
   var form = document.querySelector("[data-contact-form]");
   var formStatus = document.querySelector("[data-form-status]");
 
@@ -73,12 +81,57 @@
         "Correo: " + (data.get("email") || ""),
         "Teléfono: " + (data.get("telefono") || "No indicado"),
         "",
+        "Tipo de necesidad: " + (data.get("servicio") || ""),
+        "",
         "Lo que está pasando:",
         String(data.get("desafio") || "")
       ];
 
       if (formStatus) formStatus.textContent = "Abriendo WhatsApp. Podés revisar el mensaje antes de enviarlo.";
-      window.open("https://wa.me/5493434164699?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener,noreferrer");
+      var destination = "https://wa.me/5493434164699?text=" + encodeURIComponent(lines.join("\n"));
+      var opened = window.open(destination, "_blank", "noopener,noreferrer");
+      if (!opened) {
+        if (formStatus) formStatus.textContent = "Si WhatsApp no se abrió, utilizá el enlace de abajo."; 
+        var fallback = document.querySelector("[data-whatsapp-fallback]");
+        if (fallback) { fallback.href = destination; fallback.hidden = false; }
+      }
     });
   }
+
+  /* Carrusel de experiencias; respeta movimiento reducido y pausa en interacción */
+  var carousel = document.querySelector("[data-experiences-carousel]");
+  if (carousel) {
+    var slides = Array.from(carousel.querySelectorAll("[data-experience-slide]"));
+    var dots = Array.from(carousel.querySelectorAll("[data-experience-dot]"));
+    var current = 0;
+    var paused = false;
+    function showExperience(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach(function (slide, i) {
+        var active = i === current;
+        slide.classList.toggle("is-current", active);
+        slide.setAttribute("aria-hidden", String(!active));
+      });
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle("is-current", i === current);
+        if (i === current) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+    }
+    var prev = carousel.querySelector("[data-experience-prev]");
+    var next = carousel.querySelector("[data-experience-next]");
+    if (prev) prev.addEventListener("click", function () { showExperience(current - 1); });
+    if (next) next.addEventListener("click", function () { showExperience(current + 1); });
+    dots.forEach(function (dot, i) { dot.addEventListener("click", function () { showExperience(i); }); });
+    carousel.addEventListener("mouseenter", function () { paused = true; });
+    carousel.addEventListener("mouseleave", function () { paused = false; });
+    carousel.addEventListener("focusin", function () { paused = true; });
+    carousel.addEventListener("focusout", function () { paused = false; });
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && slides.length > 1) {
+      window.setInterval(function () {
+        if (!paused && !document.hidden) showExperience(current + 1);
+      }, 6000);
+    }
+  }
+
 })();
