@@ -36,6 +36,23 @@
 <meta name="twitter:image" content="https://www.fabriciomartinez.com.ar/og.jpg"/>
 
 
+
+<!-- Estilos críticos de contacto, independientes de la caché del visor de prueba -->
+<style id="contact-critical-2027">
+#conversar.contact{background:#f3f8fc!important;color:#0b223a!important}
+#conversar .contact-copy h2{color:#08233e!important}
+#conversar .contact-copy .kicker{color:#087a9a!important}
+#conversar .contact-copy>p:not(.kicker){color:#40576b!important}
+#conversar .contact-data,#conversar .contact-data span{color:#40576b!important}
+#conversar .contact-data a,#conversar .social-links a{color:#00658a!important}
+#conversar form.contact-form{background:#fff!important;color:#143247!important;border:1px solid #d2e2ec!important;border-radius:14px!important;box-shadow:0 14px 38px rgba(9,42,70,.09)}
+#conversar form.contact-form label{color:#173850!important;font-size:.82rem!important;font-weight:750!important}
+#conversar form.contact-form input,#conversar form.contact-form select,#conversar form.contact-form textarea{background:#f8fbfd!important;color:#112d43!important;border:1px solid #a9bfce!important;border-radius:7px!important;opacity:1!important}
+#conversar form.contact-form input::placeholder,#conversar form.contact-form textarea::placeholder{color:#50677b!important;opacity:1!important}
+#conversar form.contact-form select option{color:#112d43!important;background:#fff!important}
+#conversar form.contact-form .form-note{color:#405c6e!important;font-size:.78rem!important}
+#conversar form.contact-form .form-status{color:#005e7d!important}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -287,9 +304,10 @@
 <label>Contanos brevemente qué está pasando
 <textarea name="desafio" placeholder="Ej.: Nuestra empresa creció y necesitamos delegar mejor, coordinar equipos y definir prioridades."></textarea>
 </label>
-<p class="form-note">Al presionar el botón se abrirá WhatsApp con un mensaje preparado. La consulta se enviará solamente cuando confirmes el envío desde WhatsApp.</p>
+<p class="form-note">Abriremos WhatsApp con un mensaje listo para revisar. Solo se enviará cuando lo confirmes allí; este formulario no guarda los datos en nuestra web.</p>
 <p aria-live="polite" class="form-status" data-form-status=""></p>
-<button class="button button-cyan button-wide" type="submit">Solicitar una reunión de diagnóstico ↗</button>
+<a data-whatsapp-fallback hidden target="_blank" rel="noopener noreferrer" href="https://wa.me/5493434164699">Abrir WhatsApp manualmente ↗</a>
+<button class="button button-cyan button-wide" type="submit">Preparar consulta por WhatsApp ↗</button>
 </form>
 </div>
 </section>
