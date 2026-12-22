@@ -1756,3 +1756,8 @@ h2 em {
 .experiences-note{text-align:center;font-size:.73rem;color:var(--muted);margin-top:9px}
 @media(max-width:580px){.experiences{padding-block:62px}.experience-slides{height:340px}.experience-slide figcaption{padding:50px 14px 18px}.experience-slide figcaption strong{font-size:1rem}}
 @media(prefers-reduced-motion:reduce){.experience-slide{transition:none}}
+
+/* Selector de necesidades del formulario comercial */
+.contact-form select{width:100%;min-height:50px;padding:0 14px;border:1px solid rgba(195,219,231,.28);border-radius:0;background:#102e4c;color:#fff;font:inherit;font-size:.9rem;cursor:pointer}
+.contact-form select:focus{outline:2px solid var(--cyan);outline-offset:2px}
+.contact-form select option{background:#102e4c;color:#fff}
