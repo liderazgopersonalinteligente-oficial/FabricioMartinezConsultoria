@@ -73,6 +73,8 @@
         "Correo: " + (data.get("email") || ""),
         "Teléfono: " + (data.get("telefono") || "No indicado"),
         "",
+        "Tipo de necesidad: " + (data.get("servicio") || ""),
+        "",
         "Lo que está pasando:",
         String(data.get("desafio") || "")
       ];
