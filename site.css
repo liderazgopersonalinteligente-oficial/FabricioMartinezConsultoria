@@ -1735,3 +1735,24 @@ h2 em {
     height: 45px;
   }
 }
+
+
+/* Galería documental de experiencias */
+.experiences{background:var(--silver-50);padding-block:78px}
+.experiences-carousel{position:relative}
+.experience-slides{position:relative;height:clamp(300px,38vw,480px);overflow:hidden;border-radius:12px;background:var(--navy-900)}
+.experience-slide{position:absolute;inset:0;margin:0;opacity:0;pointer-events:none;transition:opacity .6s ease}
+.experience-slide.is-current{opacity:1;pointer-events:auto}
+.experience-slide img{width:100%;height:100%;object-fit:contain;background:#06172b}
+.experience-slide figcaption{position:absolute;bottom:0;left:0;right:0;padding:54px 24px 22px;background:linear-gradient(transparent,rgba(3,12,26,.95));color:white;display:grid;gap:3px}
+.experience-slide figcaption strong{font-size:1.18rem}
+.experience-slide figcaption span{font-size:.83rem;color:#d4e7f3}
+.experience-controls{display:flex;gap:14px;align-items:center;justify-content:center;margin-top:15px}
+.experience-arrow{border:1px solid #b9c9d8;border-radius:50%;width:40px;height:40px;background:#fff;color:var(--navy-900);cursor:pointer;font-size:1.6rem;line-height:1}
+.experience-arrow:hover,.experience-arrow:focus-visible{border-color:var(--cyan);background:#e3f8fc}
+.experience-dots{display:flex;gap:9px;align-items:center}
+.experience-dots button{width:11px;height:11px;border:0;border-radius:50%;background:#aabcca;cursor:pointer}
+.experience-dots button.is-current{background:#079ac5;width:12px;height:12px}
+.experiences-note{text-align:center;font-size:.73rem;color:var(--muted);margin-top:9px}
+@media(max-width:580px){.experiences{padding-block:62px}.experience-slides{height:340px}.experience-slide figcaption{padding:50px 14px 18px}.experience-slide figcaption strong{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.experience-slide{transition:none}}
