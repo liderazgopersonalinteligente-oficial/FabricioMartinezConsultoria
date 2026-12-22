@@ -1761,3 +1761,35 @@ h2 em {
 .contact-form select{width:100%;min-height:50px;padding:0 14px;border:1px solid rgba(195,219,231,.28);border-radius:0;background:#102e4c;color:#fff;font:inherit;font-size:.9rem;cursor:pointer}
 .contact-form select:focus{outline:2px solid var(--cyan);outline-offset:2px}
 .contact-form select option{background:#102e4c;color:#fff}
+
+/* Portada comercial 2027 aprobada: prioridad empresas y liderazgo */
+.hero-commercial{position:relative;overflow:hidden;background:radial-gradient(ellipse at 76% 31%,#103e69 0%,#071d39 46%,#041226 80%);color:#fff;padding:68px 0 44px}
+.commercial-intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,.8fr);align-items:center;gap:44px}
+.commercial-eyebrow{color:#6ce3f6;font-size:.65rem;font-weight:800;letter-spacing:.12em}
+.hero-commercial h1{font-family:var(--sans);font-size:clamp(2.45rem,4.2vw,4.25rem);font-weight:850;line-height:1.09;letter-spacing:-.04em;margin:19px 0 21px;max-width:840px}
+.hero-commercial h1 em{font-style:normal;color:#48d4ec}
+.commercial-promise{font-size:1.05rem;line-height:1.65;max-width:700px;color:#d7e7f4}
+.commercial-actions{display:flex;align-items:center;flex-wrap:wrap;gap:22px;margin-top:28px}
+.commercial-actions .button{border-radius:8px;min-height:50px}
+.commercial-secondary{color:white;font-weight:750;font-size:.84rem;text-decoration:underline;text-decoration-color:#4bd8eb;text-underline-offset:6px}
+.commercial-graphic{position:relative;display:grid;place-items:center;min-height:270px;isolation:isolate}
+.commercial-graphic svg{width:min(100%,370px);filter:drop-shadow(0 0 22px rgba(28,195,245,.35));z-index:1}
+.commercial-graphic p{position:absolute;bottom:0;font-size:.77rem;font-weight:750;white-space:nowrap;color:#d5f5fa}
+.commercial-graphic p span{color:#42cce2;padding:0 5px}
+.neuro-circle{position:absolute;width:290px;height:290px;border:1px solid rgba(102,223,242,.15);border-radius:50%;z-index:0}
+.neuro-circle-two{width:205px;height:205px;border-color:rgba(102,223,242,.28)}
+.commercial-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:45px}
+.commercial-service{display:flex;align-items:flex-start;gap:18px;min-height:220px;padding:30px;background:#fff;color:var(--navy-950);border-top:5px solid #25c8e6;border-radius:12px;box-shadow:0 15px 40px rgba(0,0,0,.18)}
+.commercial-service-icon{flex:0 0 60px;width:60px;height:60px;display:grid;place-items:center;background:#dff8fc;color:#063959;border-radius:12px;font-size:2.7rem;line-height:1}
+.commercial-service-label{font-size:.58rem;letter-spacing:.15em;font-weight:850;color:#237a91;margin:0 0 8px}
+.commercial-service h2{font-family:var(--sans);font-size:clamp(1.35rem,2vw,1.8rem);font-weight:850;letter-spacing:-.02em;line-height:1.16;margin:0 0 12px}
+.commercial-service p:not(.commercial-service-label){font-size:.86rem;line-height:1.6;color:#465b6e}
+.commercial-service a{font-size:.82rem;color:#005d83;font-weight:800;text-underline-offset:4px}
+.business-problems{padding:44px 0 53px;background:#f4f8fb}
+.business-problems h2{font-family:var(--sans);font-size:clamp(1.35rem,2.3vw,2rem);font-weight:850;letter-spacing:-.02em;margin:0 0 25px}
+.business-problem-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.business-problem-grid>div{border-left:4px solid #16c7e4;padding:8px 12px 9px 18px;display:grid;gap:6px}
+.business-problem-grid strong{font-size:.94rem;line-height:1.3}
+.business-problem-grid span{color:#53677b;font-size:.8rem;line-height:1.5}
+@media(max-width:860px){.hero-commercial{padding:45px 0 35px}.commercial-intro{grid-template-columns:1fr;gap:6px}.commercial-graphic{min-height:190px}.commercial-graphic svg{max-height:185px}.commercial-service-grid{margin-top:20px}.business-problem-grid{grid-template-columns:1fr}}
+@media(max-width:580px){.hero-commercial h1{font-size:clamp(2rem,9vw,3.1rem)}.commercial-service-grid{grid-template-columns:1fr}.commercial-service{padding:22px;gap:13px;min-height:unset}.commercial-service-icon{flex-basis:45px;width:45px;height:45px;font-size:2rem}.commercial-actions{align-items:stretch;gap:17px;flex-direction:column}.commercial-secondary{align-self:flex-start}.commercial-graphic{min-height:140px}.commercial-graphic svg{max-height:142px}.commercial-graphic p{font-size:.65rem}}
