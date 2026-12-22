@@ -88,7 +88,13 @@
       ];
 
       if (formStatus) formStatus.textContent = "Abriendo WhatsApp. Podés revisar el mensaje antes de enviarlo.";
-      window.open("https://wa.me/5493434164699?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener,noreferrer");
+      var destination = "https://wa.me/5493434164699?text=" + encodeURIComponent(lines.join("\n"));
+      var opened = window.open(destination, "_blank", "noopener,noreferrer");
+      if (!opened) {
+        if (formStatus) formStatus.textContent = "Si WhatsApp no se abrió, utilizá el enlace de abajo."; 
+        var fallback = document.querySelector("[data-whatsapp-fallback]");
+        if (fallback) { fallback.href = destination; fallback.hidden = false; }
+      }
     });
   }
 
