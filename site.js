@@ -81,4 +81,41 @@
       window.open("https://wa.me/5493434164699?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener,noreferrer");
     });
   }
+
+  /* Carrusel de experiencias; respeta movimiento reducido y pausa en interacción */
+  var carousel = document.querySelector("[data-experiences-carousel]");
+  if (carousel) {
+    var slides = Array.from(carousel.querySelectorAll("[data-experience-slide]"));
+    var dots = Array.from(carousel.querySelectorAll("[data-experience-dot]"));
+    var current = 0;
+    var paused = false;
+    function showExperience(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach(function (slide, i) {
+        var active = i === current;
+        slide.classList.toggle("is-current", active);
+        slide.setAttribute("aria-hidden", String(!active));
+      });
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle("is-current", i === current);
+        if (i === current) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+    }
+    var prev = carousel.querySelector("[data-experience-prev]");
+    var next = carousel.querySelector("[data-experience-next]");
+    if (prev) prev.addEventListener("click", function () { showExperience(current - 1); });
+    if (next) next.addEventListener("click", function () { showExperience(current + 1); });
+    dots.forEach(function (dot, i) { dot.addEventListener("click", function () { showExperience(i); }); });
+    carousel.addEventListener("mouseenter", function () { paused = true; });
+    carousel.addEventListener("mouseleave", function () { paused = false; });
+    carousel.addEventListener("focusin", function () { paused = true; });
+    carousel.addEventListener("focusout", function () { paused = false; });
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && slides.length > 1) {
+      window.setInterval(function () {
+        if (!paused && !document.hidden) showExperience(current + 1);
+      }, 6000);
+    }
+  }
+
 })();
