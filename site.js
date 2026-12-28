@@ -59,50 +59,16 @@
     });
   });
 
-  var form = document.querySelector("[data-contact-form]");
-  var formStatus = document.querySelector("[data-form-status]");
-
-  if (form) {
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        if (formStatus) formStatus.textContent = "Completá los campos obligatorios para continuar.";
-        return;
-      }
-
-      var data = new FormData(form);
-      var lines = [
-        "Hola Fabricio, quiero iniciar una conversación.",
-        "",
-        "Nombre: " + (data.get("nombre") || ""),
-        "Organización: " + (data.get("organizacion") || "No indicada"),
-        "Correo: " + (data.get("email") || ""),
-        "Teléfono: " + (data.get("telefono") || "No indicado"),
-        "",
-        "Tipo de necesidad: " + (data.get("servicio") || ""),
-        "",
-        "Lo que está pasando:",
-        String(data.get("desafio") || "")
-      ];
-
-      // Registrar solo el origen explícito del enlace, sin cookies ni almacenamiento.
-      var utmSource = new URLSearchParams(window.location.search).get("utm_source");
-      var knownSources = { linkedin: "LinkedIn", instagram: "Instagram", google: "Google", email: "Correo", referidos: "Referido" };
-      if (utmSource && Object.prototype.hasOwnProperty.call(knownSources, utmSource.toLowerCase())) {
-        lines.push("", "Origen de la consulta: " + knownSources[utmSource.toLowerCase()]);
-      }
-      if (formStatus) formStatus.textContent = "Abriendo WhatsApp. Podés revisar el mensaje antes de enviarlo.";
-      var destination = "https://wa.me/5493434164699?text=" + encodeURIComponent(lines.join("\n"));
-      var opened = window.open(destination, "_blank", "noopener,noreferrer");
-      if (!opened) {
-        if (formStatus) formStatus.textContent = "Si WhatsApp no se abrió, utilizá el enlace de abajo."; 
-        var fallback = document.querySelector("[data-whatsapp-fallback]");
-        if (fallback) { fallback.href = destination; fallback.hidden = false; }
-      }
-    });
-  }
+  /* Contacto comercial sin formularios: un toque para abrir WhatsApp y otro para enviar. */
+  var knownSources = { linkedin: "LinkedIn", instagram: "Instagram", google: "Google", email: "Correo", referidos: "Referido" };
+  var source = new URLSearchParams(window.location.search).get("utm_source") || "";
+  var origin = knownSources[source.toLowerCase()] || "";
+  var message = "Hola Fabricio, me gustaría conversar sobre cómo mejorar la organización de mi empresa.";
+  if (origin) message += "\n\nOrigen de la consulta: " + origin;
+  var waLink = "https://wa.me/5493434164699?text=" + encodeURIComponent(message);
+  document.querySelectorAll("[data-commercial-whatsapp]").forEach(function (link) {
+    link.href = waLink;
+  });
 
   /* Carrusel de experiencias; respeta movimiento reducido y pausa en interacción */
   var carousel = document.querySelector("[data-experiences-carousel]");
