@@ -87,6 +87,12 @@
         String(data.get("desafio") || "")
       ];
 
+      // Registrar solo el origen explícito del enlace, sin cookies ni almacenamiento.
+      var utmSource = new URLSearchParams(window.location.search).get("utm_source");
+      var knownSources = { linkedin: "LinkedIn", instagram: "Instagram", google: "Google", email: "Correo", referidos: "Referido" };
+      if (utmSource && Object.prototype.hasOwnProperty.call(knownSources, utmSource.toLowerCase())) {
+        lines.push("", "Origen de la consulta: " + knownSources[utmSource.toLowerCase()]);
+      }
       if (formStatus) formStatus.textContent = "Abriendo WhatsApp. Podés revisar el mensaje antes de enviarlo.";
       var destination = "https://wa.me/5493434164699?text=" + encodeURIComponent(lines.join("\n"));
       var opened = window.open(destination, "_blank", "noopener,noreferrer");
