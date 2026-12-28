@@ -1872,3 +1872,12 @@ h2 em {
 .team-person p{font-size:.86rem;line-height:1.63;color:#d8e9f1;margin:8px 0}
 @media(max-width:980px){.efficiency-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.consulting-team{grid-template-columns:1fr}}
 @media(max-width:700px){.team-efficiency{padding:56px 0}.solutions-grid,.efficiency-steps{grid-template-columns:1fr}.consulting-team{padding:23px 19px;gap:20px}}
+
+/* Contacto sin fricción: enlace directo, legible en celulares */
+.contact-fast {display:flex;flex-direction:column;align-items:stretch;gap:1.1rem;justify-content:center}
+.contact-fast-title {margin:0;font-size:clamp(1.4rem,2.5vw,1.95rem);font-weight:800;line-height:1.15}
+.contact-fast-subtitle {margin:0;line-height:1.55}
+.contact-fast .button {text-align:center;justify-content:center;min-height:56px}
+.contact-fast .form-note {margin:0;line-height:1.55}
+.contact-fast-alternative {margin:0;font-size:.95rem;overflow-wrap:anywhere}
+.contact-fast-alternative a {text-decoration:underline;text-underline-offset:3px}
