@@ -14,6 +14,7 @@
 <link href="https://www.fabriciomartinez.com.ar/" rel="canonical"/>
 <link href="favicon.png" rel="icon" sizes="any"/>
 <link href="site-preview-2027-v2.css" rel="stylesheet"/>
+<link href="analytics-consent.css" rel="stylesheet"/>
 
 <!-- Open Graph -->
 <meta property="og:type" content="website"/>
@@ -85,6 +86,14 @@
 </nav>
 </div>
 </header>
+<section id="analytics-preferences" class="analytics-preferences" aria-labelledby="analytics-heading" hidden>
+  <div class="shell analytics-preferences-inner">
+    <div><h2 id="analytics-heading">Preferencias de analítica</h2>
+      <p>Con tu permiso usamos Google Analytics para entender las visitas y los clics de contacto. No es necesario para navegar. <a href="#aviso-privacidad">Más información</a>.</p>
+    </div>
+    <div class="analytics-actions"><button type="button" data-analytics-choice="granted">Aceptar analítica</button><button type="button" data-analytics-choice="denied">Rechazar analítica</button></div>
+  </div>
+</section>
 <main id="contenido">
 <!-- PORTADA COMERCIAL | CONSULTORÍA Y LIDERAZGO PRIORITARIOS -->
 <section class="hero-commercial" id="inicio" aria-labelledby="hero-title">
@@ -339,6 +348,15 @@
 </div>
 <p>© <span data-year=""></span> Fabricio Martínez. Entre Ríos, Argentina. Todos los derechos reservados.</p>
 <a href="#inicio">Volver arriba ↑</a>
+<div class="analytics-footer">
+  <details id="aviso-privacidad">
+    <summary>Aviso de privacidad y analítica</summary>
+    <p>Este sitio de Fabricio Germán Martínez utiliza Google Analytics 4 únicamente si aceptás la analítica, para conocer visitas y clics de contacto. Google recibe información del dispositivo, navegador, actividad e identificadores de cookies; Google también procesa la dirección IP. No enviamos el texto de mensajes ni los datos de contacto en nuestros eventos personalizados. Los clics no equivalen a mensajes enviados, reuniones ni contrataciones.</p>
+    <p>La medición no se activa si rechazás o no elegís. Podés cambiar tu preferencia en cualquier momento y retirar tu consentimiento. Conservamos tu elección en el almacenamiento local del navegador; las cookies analíticas se eliminan localmente cuando rechazás. Consultá <a href="https://policies.google.com/technologies/partner-sites?hl=es" rel="noopener noreferrer" target="_blank">cómo Google utiliza la información de los sitios que usan sus servicios</a>.</p>
+    <p>Si tenés preguntas sobre privacidad, escribí a <a href="mailto:hola@fabriciomartinez.com.ar">hola@fabriciomartinez.com.ar</a>.</p>
+  </details>
+  <button type="button" id="analytics-change">Cambiar preferencias de analítica</button>
+</div>
 </div>
 </footer>
 <a aria-label="Consultar por WhatsApp sobre servicios empresariales" class="floating-contact" data-commercial-whatsapp href="https://wa.me/5493434164699?text=Hola%20Fabricio%2C%20me%20gustar%C3%ADa%20conversar%20sobre%20c%C3%B3mo%20mejorar%20la%20organizaci%C3%B3n%20de%20mi%20empresa." rel="noopener noreferrer" target="_blank">
@@ -490,5 +508,6 @@
   ]
 }</script>
 <script defer="" src="site.js"></script>
+<script defer="" src="analytics-consent.js"></script>
 </body>
 </html>
