@@ -1140,18 +1140,50 @@ h2 em {
   text-decoration: none;
 }
 
+.social-profile {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(7, 26, 51, 0.14);
+}
+
+.social-profile h3 {
+  margin: 0 0 4px;
+  color: #08233e;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.social-profile p {
+  margin: 0;
+  color: #40576b;
+  font-size: 0.88rem;
+}
+
 .social-links {
   display: flex;
-  gap: 25px;
-  margin-top: 30px;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 .social-links a {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-  color: var(--white);
-  font-size: 0.7rem;
-  font-weight: 800;
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #9ac7d7;
+  border-radius: 6px;
+  color: #00658a;
+  background: #fff;
+  font-size: 0.82rem;
+  font-weight: 750;
   text-decoration: none;
+}
+
+.social-links a:hover {
+  background: #e6f4fb;
 }
 
 .contact-form {
