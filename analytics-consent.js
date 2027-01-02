@@ -37,14 +37,14 @@
   function safeReferrer() {
     try {
       const host = new URL(document.referrer).hostname.toLowerCase();
-      const domains = ['google.com','google.com.ar','bing.com','linkedin.com','instagram.com','facebook.com'];
+      const domains = ['google.com','google.com.ar','bing.com','linkedin.com','instagram.com','facebook.com','youtube.com','youtu.be'];
       const match = domains.find(d => host === d || host.endsWith('.' + d));
       return match ? 'https://' + match + '/' : PAGE;
     } catch (_) { return PAGE; }
   }
   function safeCampaign() {
     const source = new URLSearchParams(location.search).get('utm_source');
-    const allowed = {linkedin:'linkedin',instagram:'instagram',google:'google',email:'email',referidos:'referidos'};
+    const allowed = {linkedin:'linkedin',instagram:'instagram',facebook:'facebook',youtube:'youtube',google:'google',email:'email',referidos:'referidos'};
     const key = (source || '').toLowerCase();
     const safeSource = Object.prototype.hasOwnProperty.call(allowed, key) ? allowed[key] : null;
     // No arbitrary UTM values, ad IDs, terms or free text.
