@@ -60,9 +60,9 @@
   });
 
   /* Contacto comercial sin formularios: un toque para abrir WhatsApp y otro para enviar. */
-  var knownSources = { linkedin: "LinkedIn", instagram: "Instagram", google: "Google", email: "Correo", referidos: "Referido" };
-  var source = new URLSearchParams(window.location.search).get("utm_source") || "";
-  var origin = knownSources[source.toLowerCase()] || "";
+  var knownSources = { linkedin: "LinkedIn", instagram: "Instagram", facebook: "Facebook", youtube: "YouTube", google: "Google", email: "Correo", referidos: "Referido" };
+  var source = (new URLSearchParams(window.location.search).get("utm_source") || "").toLowerCase();
+  var origin = Object.prototype.hasOwnProperty.call(knownSources, source) ? knownSources[source] : "";
   var message = "Hola Fabricio, me gustaría conversar sobre cómo mejorar la organización de mi empresa.";
   if (origin) message += "\n\nOrigen de la consulta: " + origin;
   var waLink = "https://wa.me/5493434164699?text=" + encodeURIComponent(message);
